@@ -28,6 +28,10 @@ components:
       description: Объект, который отправляется в ответ на действия, связанные с входом пользователя в приложение
       type: object
       properties:
+        code:
+          description: HTTP-код, который вернулся в результате запроса
+          type: number
+          example: 200
         success:
           description: Результат действия, связанного со входом в приложение
           type: boolean
@@ -35,7 +39,7 @@ components:
           description: Описание результата действия
           type: string
           example: "Операция выполнена успешно"
-      required: [success, message]
+      required: [httpHeader, success, message]
 
     AddPointRequest:
       description: Объект, который при отправки точки на проверку на попадание

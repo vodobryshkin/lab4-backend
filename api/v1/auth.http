@@ -1,0 +1,100 @@
+@host = http://localhost:8080/lab4-backend-1.0-SNAPSHOT/api/v1
+@basePath = /auth
+
+### POST-запрос на регистрацию (корректный)
+# @name Корректный запрос на регистрацию
+POST {{host}}{{basePath}}/register
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "vova",
+  "password": "SuperSecret123"
+}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной регистрации");
+    const body = response.body;
+    client.assert(body.status === true, "status должен быть true");
+    client.assert(body.message === "OK", "message должен быть 'OK'");
+%}
+
+###
+
+### POST-запрос на регистрацию (уже существующий пользователь)
+# @name Запрос на регистрацию с существующим логином ником
+POST {{host}}{{basePath}}/register
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "vova",
+  "password": "SuperSecret123"
+}
+
+> {%
+    client.assert(response.status === 409, "Ожидаем статус 409 при неудачной регистрации");
+    const body = response.body;
+    client.assert(body.status === false, "status должен быть false");
+    client.assert(body.message === "USER_ALREADY_EXISTS", "message должен быть 'USER_ALREADY_EXISTS'");
+%}
+
+###
+
+### POST-запрос на вход (корректный)
+# @name Корректный запрос на вход
+POST {{host}}{{basePath}}/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "vova",
+  "password": "SuperSecret123"
+}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной авторизации");
+    const body = response.body;
+    client.assert(body.status === true, "status должен быть true");
+    client.assert(body.message === "OK", "message должен быть 'OK'");
+%}
+
+###
+
+### POST-запрос на вход (некорректный логин)
+# @name Запрос на вход с неправильным логином
+POST {{host}}{{basePath}}/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "vova1",
+  "password": "SuperSecret123"
+}
+
+> {%
+    client.assert(response.status === 401, "Ожидаем статус 401 при неправильном имени пользователя");
+    const body = response.body;
+    client.assert(body.status === false, "status должен быть false");
+    client.assert(body.message === "INCORRECT_USERNAME", "message должен быть 'INCORRECT_LOGIN'");
+%}
+###
+
+### POST-запрос на вход (некорректный пароль)
+# @name Запрос на вход с неправильным паролем
+POST {{host}}{{basePath}}/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "vova",
+  "password": "SuperSecret1234"
+}
+
+> {%
+    client.assert(response.status === 401, "Ожидаем статус 200 при неправильном пароле");
+    const body = response.body;
+    client.assert(body.status === false, "status должен быть false");
+    client.assert(body.message === "INCORRECT_PASSWORD", "message должен быть 'INCORRECT_PASSWORD'");
+%}
+###
