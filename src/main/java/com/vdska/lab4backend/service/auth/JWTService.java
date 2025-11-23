@@ -1,6 +1,6 @@
 package com.vdska.lab4backend.service.auth;
 
-import com.vdska.lab4backend.aop.interceptor.logging.LoggedClass;
+import com.vdska.lab4backend.aop.logging.LoggedClass;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;

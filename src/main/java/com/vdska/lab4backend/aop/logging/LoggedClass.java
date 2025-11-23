@@ -1,4 +1,4 @@
-package com.vdska.lab4backend.aop.interceptor.logging;
+package com.vdska.lab4backend.aop.logging;
 
 import jakarta.interceptor.InterceptorBinding;
 

@@ -1,6 +1,6 @@
 package com.vdska.lab4backend.service.auth;
 
-import com.vdska.lab4backend.aop.interceptor.logging.LoggedClass;
+import com.vdska.lab4backend.aop.logging.LoggedClass;
 import com.vdska.lab4backend.dto.request.AuthRequest;
 import com.vdska.lab4backend.dto.response.AuthResponse;
 import com.vdska.lab4backend.entity.User;

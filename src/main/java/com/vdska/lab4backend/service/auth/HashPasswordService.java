@@ -1,6 +1,6 @@
 package com.vdska.lab4backend.service.auth;
 
-import com.vdska.lab4backend.aop.interceptor.logging.LoggedClass;
+import com.vdska.lab4backend.aop.logging.LoggedClass;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Named;
 import org.mindrot.jbcrypt.BCrypt;
