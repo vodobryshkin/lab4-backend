@@ -1,0 +1,241 @@
+openapi: 3.0.0
+info:
+  title: Hit app API
+  description: API веб-приложения по отправке точек на координатную плоскость и проверки их попадания.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Локальная сеть
+  - url: http://91.236.79.123/api/v1
+    description: Продакшн
+components:
+  schemas:
+    AuthRequest:
+      description: Объект, который отправляется с POST-запросом, на действия, связанные с входом пользователя в приложение
+      type: object
+      properties:
+        username:
+          description: Имя, введённое пользователем
+          type: string
+          example: "vodobryshkin"
+        password:
+          description: Пароль, введённый пользователем
+          type: string
+          example: "strong_password"
+      required: [username, password]
+
+    AuthResponse:
+      description: Объект, который отправляется в ответ на действия, связанные с входом пользователя в приложение
+      type: object
+      properties:
+        success:
+          description: Результат действия, связанного со входом в приложение
+          type: boolean
+        message:
+          description: Описание результата действия
+          type: string
+          example: "Операция выполнена успешно"
+      required: [success, message]
+
+    AddPointRequest:
+      description: Объект, который при отправки точки на проверку на попадание
+      type: object
+      properties:
+        x:
+          description: Координата x
+          type: number
+          example: 1.11
+        y:
+          description: Координата y
+          type: number
+          example: 1.11
+        r:
+          description: Радиус r
+          type: number
+          example: 1.11
+      required: [x, y, r]
+
+    AddPointResponse:
+      description: Объект, который отправляется в ответ после удачной отправки точки на проверку на попадание
+      type: object
+      properties:
+        success:
+          description: Результат отправки точки (отправилась ли вообще)
+          type: boolean
+        hitStatus:
+          description: Описание результата попадания
+          type: boolean
+        message:
+          description: Описание результата действия
+          type: string
+          example: "Операция выполнена успешно"
+      required: [success, hitStatus, message]
+
+    Hit:
+      description: Объект "Попадание на координатную плоскость"
+      type: object
+      properties:
+        x:
+          description: Координата x
+          type: number
+          example: 1.11
+        y:
+          description: Координата y
+          type: number
+          example: 1.11
+        r:
+          description: Радиус r
+          type: number
+          example: 1.11
+        status:
+          description: Попала точка в область или нет
+          type: boolean
+        date:
+          description: Дата и время, когда точка попала
+          type: string
+          format: date-time
+
+    GetHitsResponse:
+      description: Объект, который отправляется c полученными точками
+      type: object
+      properties:
+        success:
+          description: Результат отправки точки (отправилась ли вообще)
+          type: boolean
+        hits:
+          description: Полученные точки
+          type: array
+          items:
+            $ref: '#/components/schemas/Hit'
+        message:
+          description: Описание результата действия
+          type: string
+          example: "Операция выполнена успешно"
+      required: [ success, message, hits ]
+
+paths:
+  /auth/login:
+    post:
+      summary: Вход пользователя в систему
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthRequest'
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Неверный логин или пароль
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+
+  /auth/register:
+    post:
+      summary: Регистрация нового пользователя
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthRequest'
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '409':
+          description: Пользователь с таким логином уже существует
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '422':
+          description: Ошибка валидации логина/пароля
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+
+  /hits:
+    post:
+      summary: Отправка новой точки на проверку
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddPointRequest'
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AddPointResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AddPointResponse'
+        '401':
+          description: Авторизация не пройдена, операция недоступна
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AddPointResponse'
+    get:
+      summary: Получение страницы точек
+      parameters:
+        - in: query
+          name: limit
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+          description: Сколько вернуть элементов
+        - in: query
+          name: offset
+          required: true
+          schema:
+            type: integer
+            minimum: 0
+          description: Сколько элементов пропустить
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetHitsResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetHitsResponse'
+        '401':
+          description: Авторизация не пройдена, операция недоступна
