@@ -1,5 +1,6 @@
 package com.vdska.lab4backend.resource;
 
+import com.vdska.lab4backend.aop.interceptor.logging.LoggedClass;
 import com.vdska.lab4backend.dto.request.AuthRequest;
 import com.vdska.lab4backend.dto.response.AuthResponse;
 import com.vdska.lab4backend.service.auth.AuthService;
@@ -19,6 +20,7 @@ import jakarta.ws.rs.core.Response;
 @Path("/auth")
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
+@LoggedClass
 public class AuthResource {
     @Inject
     @Named("authService")

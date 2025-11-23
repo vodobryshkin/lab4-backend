@@ -1,5 +1,6 @@
 package com.vdska.lab4backend.service.auth;
 
+import com.vdska.lab4backend.aop.interceptor.logging.LoggedClass;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -16,6 +17,7 @@ import java.util.Map;
  */
 @Stateless
 @Named("jwtService")
+@LoggedClass
 public class JWTService {
     private static final String SECRET =
             "change_this_to_very_long_random_secret_key_32+_chars";
