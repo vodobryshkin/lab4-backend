@@ -39,7 +39,29 @@ components:
           description: Описание результата действия
           type: string
           example: "Операция выполнена успешно"
+        validation_errors:
+          description: Ошибки, которы возникли с валидацией логина и пароля
+          type: array
+          items:
+            $ref: '#/components/schemas/AuthValidationError'
       required: [httpHeader, success, message]
+
+    AuthValidationError:
+      description: Объект, который содержит описание ошибки валидации логина и/или пароля.
+      type: object
+      properties:
+        field:
+          description: Строковое описание где произошла ошибка
+          type: string
+          example: "username"
+        code:
+          description: Строковое описание формата ошибки
+          type: string
+          example: "Size"
+        description:
+          description: Описание ошибки
+          type: string
+          example: "USERNAME_MUST_BE_BETWEEN_6_AND_30_SYMBOLS"
 
     AddPointRequest:
       description: Объект, который при отправки точки на проверку на попадание

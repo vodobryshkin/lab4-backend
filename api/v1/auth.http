@@ -8,7 +8,7 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "username": "vova",
+  "username": "vova12",
   "password": "SuperSecret123"
 }
 
@@ -28,7 +28,7 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "username": "vova",
+  "username": "vova12",
   "password": "SuperSecret123"
 }
 
@@ -48,7 +48,7 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "username": "vova",
+  "username": "vova12",
   "password": "SuperSecret123"
 }
 
@@ -68,7 +68,7 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "username": "vova1",
+  "username": "vova121",
   "password": "SuperSecret123"
 }
 
@@ -87,7 +87,7 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "username": "vova",
+  "username": "vova12",
   "password": "SuperSecret1234"
 }
 
@@ -96,5 +96,62 @@ Accept: application/json
     const body = response.body;
     client.assert(body.status === false, "status должен быть false");
     client.assert(body.message === "INCORRECT_PASSWORD", "message должен быть 'INCORRECT_PASSWORD'");
+%}
+###
+
+###
+# @name Регистрация с пустым логином и паролем
+POST {{host}}{{basePath}}/register
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "",
+  "password": ""
+}
+
+> {%
+    client.assert(response.status === 422, "Ожидаем статус 422 при неправильной валидации");
+    const body = response.body;
+    client.assert(body.status === false, "status должен быть false");
+    client.assert(body.message === "VALIDATION_ERROR", "message должен быть 'VALIDATION_ERROR'");
+%}
+###
+
+###
+# @name Регистрация с неподходяшими по размеру логину и паролю
+POST {{host}}{{basePath}}/register
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "vova121",
+  "password": "vova122"
+}
+
+> {%
+    client.assert(response.status === 422, "Ожидаем статус 422 при неправильной валидации");
+    const body = response.body;
+    client.assert(body.status === false, "status должен быть false");
+    client.assert(body.message === "VALIDATION_ERROR", "message должен быть 'VALIDATION_ERROR'");
+%}
+###
+
+###
+# @name Регистрация с неподходяшими по символам логину и паролю
+POST {{host}}{{basePath}}/register
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "вова12",
+  "password": "владимир122"
+}
+
+> {%
+    client.assert(response.status === 422, "Ожидаем статус 422 при неправильной валидации");
+    const body = response.body;
+    client.assert(body.status === false, "status должен быть false");
+    client.assert(body.message === "VALIDATION_ERROR", "message должен быть 'VALIDATION_ERROR'");
 %}
 ###

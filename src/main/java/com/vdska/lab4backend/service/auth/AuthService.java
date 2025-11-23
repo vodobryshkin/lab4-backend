@@ -24,14 +24,18 @@ public class AuthService {
     @Named("hashPasswordService")
     private HashPasswordService hashPasswordService;
 
+    @Inject
+    @Named("authValidationService")
+    private AuthValidationService authValidationService;
+
     private static final AuthResponse OK =
-            new AuthResponse(200, true, "OK");
+            new AuthResponse(200, true, "OK", null);
     private static final AuthResponse INCORRECT_USERNAME =
-            new AuthResponse(401, false, "INCORRECT_USERNAME");
+            new AuthResponse(401, false, "INCORRECT_USERNAME", null);
     private static final AuthResponse INCORRECT_PASSWORD =
-            new AuthResponse(401, false, "INCORRECT_PASSWORD");
+            new AuthResponse(401, false, "INCORRECT_PASSWORD", null);
     private static final AuthResponse USER_ALREADY_EXISTS =
-            new AuthResponse(409, false, "USER_ALREADY_EXISTS");
+            new AuthResponse(409, false, "USER_ALREADY_EXISTS", null);
 
     /**
      * Метод для реализации входа в приложение.
@@ -40,6 +44,7 @@ public class AuthService {
      * @return результат входа.
      */
     public AuthResponse login(AuthRequest authRequest) {
+
         Optional<User> userOptional = usersRepository.findByUsername(authRequest.getUsername());
 
         if (userOptional.isEmpty()) {
@@ -62,6 +67,12 @@ public class AuthService {
      * @return результат регистрации.
      */
     public AuthResponse register(AuthRequest authRequest) {
+        Optional<AuthResponse> authResponse = authValidationService.validate(authRequest);
+
+        if (authResponse.isPresent()) {
+            return authResponse.get();
+        }
+
         Optional<User> userOptional = usersRepository.findByUsername(authRequest.getUsername());
 
         if (userOptional.isPresent()) {
