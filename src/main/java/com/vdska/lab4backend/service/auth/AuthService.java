@@ -12,7 +12,7 @@ import jakarta.inject.Named;
 import java.util.Optional;
 
 /**
- * Сервис, в котором реализована логика авторизации/регистрации
+ * Сервис, в котором реализована логика авторизации/регистрации.
  */
 @Stateless
 @Named("authService")
@@ -46,7 +46,6 @@ public class AuthService {
      * @return результат входа.
      */
     public AuthResponse login(AuthRequest authRequest) {
-
         Optional<User> userOptional = usersRepository.findByUsername(authRequest.getUsername());
 
         if (userOptional.isEmpty()) {

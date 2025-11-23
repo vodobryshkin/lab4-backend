@@ -8,7 +8,7 @@ import lombok.Value;
 import java.util.List;
 
 /**
- * DTO для описания полученных данных от веб-ресурс AuthResource (ресурс для аутентификации).
+ * DTO для описания полученных данных от веб-ресурса AuthResource (ресурс для аутентификации).
  * Описан в OpenAPI спецификации.
  */
 @Value
@@ -20,5 +20,5 @@ public class AuthResponse {
     String message;
 
     @JsonProperty("validation_errors")
-    List<AuthValidationError> validationErrors;
+    List<ValidationError> validationErrors;
 }

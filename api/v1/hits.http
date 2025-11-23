@@ -1,0 +1,20 @@
+@host = http://localhost:8080/lab4-backend-1.0-SNAPSHOT/api/v1
+@basePath = /hits
+
+###
+# @name Отправка точки на сервер
+POST {{host}}{{basePath}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "x": "1",
+  "y": "2",
+  "r": 2
+}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
+%}
+
+###

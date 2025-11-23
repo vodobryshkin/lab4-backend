@@ -4,9 +4,10 @@ import lombok.Value;
 
 /**
  * DTO для описания ошибки валидации во время проверки логина или пароля.
+ * Описан в OpenAPI спецификации.
  */
 @Value
-public class AuthValidationError {
+public class ValidationError {
     String field;
     String code;
     String description;

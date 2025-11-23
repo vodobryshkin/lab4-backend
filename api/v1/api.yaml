@@ -43,10 +43,10 @@ components:
           description: Ошибки, которы возникли с валидацией логина и пароля
           type: array
           items:
-            $ref: '#/components/schemas/AuthValidationError'
+            $ref: '#/components/schemas/ValidationError'
       required: [httpHeader, success, message]
 
-    AuthValidationError:
+    ValidationError:
       description: Объект, который содержит описание ошибки валидации логина и/или пароля.
       type: object
       properties:
@@ -85,17 +85,23 @@ components:
       description: Объект, который отправляется в ответ после удачной отправки точки на проверку на попадание
       type: object
       properties:
-        success:
-          description: Результат отправки точки (отправилась ли вообще)
-          type: boolean
-        hitStatus:
+        code:
+          description: HTTP-код, который вернулся в результате запроса
+          type: number
+          example: 200
+        hit_status:
           description: Описание результата попадания
           type: boolean
         message:
           description: Описание результата действия
           type: string
           example: "Операция выполнена успешно"
-      required: [success, hitStatus, message]
+        validation_errors:
+          description: Ошибки, которы возникли с валидацией логина и пароля
+          type: array
+          items:
+            $ref: '#/components/schemas/ValidationError'
+      required: [code, message]
 
     Hit:
       description: Объект "Попадание на координатную плоскость"
@@ -125,9 +131,10 @@ components:
       description: Объект, который отправляется c полученными точками
       type: object
       properties:
-        success:
-          description: Результат отправки точки (отправилась ли вообще)
-          type: boolean
+        code:
+          description: HTTP-код, который вернулся в результате запроса
+          type: number
+          example: 200
         hits:
           description: Полученные точки
           type: array

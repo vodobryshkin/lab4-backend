@@ -1,0 +1,33 @@
+package com.vdska.lab4backend.resource;
+
+import com.vdska.lab4backend.aop.logging.LoggedClass;
+import com.vdska.lab4backend.dto.request.AddPointRequest;
+import com.vdska.lab4backend.dto.response.AddPointResponse;
+import com.vdska.lab4backend.service.hits.HitsService;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+
+/**
+ * Веб-ресурс для реализации функциональности, связанной с работой с попаданиями пользователй точек на координатную плоскость.
+ */
+@Path("/hits")
+@Consumes(MediaType.APPLICATION_JSON)
+@Produces(MediaType.APPLICATION_JSON)
+@LoggedClass
+public class HitsResource {
+    @Inject
+    @Named("hitsService")
+    private HitsService hitsService;
+
+    @POST
+    public Response addHit(AddPointRequest addPointRequest) {
+        AddPointResponse addPointResponse = hitsService.addPoint(addPointRequest);
+
+        return Response.status(addPointResponse.getCode())
+                .entity(addPointResponse)
+                .build();
+    }
+}

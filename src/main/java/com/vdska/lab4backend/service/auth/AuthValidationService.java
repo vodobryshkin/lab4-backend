@@ -3,7 +3,7 @@ package com.vdska.lab4backend.service.auth;
 import com.vdska.lab4backend.aop.logging.LoggedClass;
 import com.vdska.lab4backend.dto.request.AuthRequest;
 import com.vdska.lab4backend.dto.response.AuthResponse;
-import com.vdska.lab4backend.dto.response.AuthValidationError;
+import com.vdska.lab4backend.dto.response.ValidationError;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -32,7 +32,7 @@ public class AuthValidationService {
      */
     public Optional<AuthResponse> validate(AuthRequest authRequest) {
         Set<ConstraintViolation<AuthRequest>> violations = validator.validate(authRequest);
-        List<AuthValidationError> errors = new ArrayList<>();
+        List<ValidationError> errors = new ArrayList<>();
 
         for (ConstraintViolation<AuthRequest> v : violations) {
             String field = v.getPropertyPath().toString();
@@ -42,7 +42,7 @@ public class AuthValidationService {
                     .getSimpleName();
             String message = v.getMessage();
 
-            errors.add(new AuthValidationError(field, code, message));
+            errors.add(new ValidationError(field, code, message));
         }
 
         if (errors.isEmpty()) {
