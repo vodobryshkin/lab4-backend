@@ -20,7 +20,15 @@ public interface HitsRepository {
     /**
      * Метод для добавления попадания в репозиторий.
      *
+     * @param username имя пользователя.
      * @param hit попадание, которое необходимо добавить.
      */
     void addHitToUserWithUsername(String username, Hit hit);
+
+    /**
+     * Метод для получения количества всех попадания в репозиторий у конкретного пользователя.
+     *
+     * @param username имя пользователя.
+     */
+    long countHitsToUserWithUsername(String username);
 }

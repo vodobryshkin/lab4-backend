@@ -4,6 +4,7 @@ import com.vdska.lab4backend.aop.logging.LoggedClass;
 import com.vdska.lab4backend.dto.request.AddPointRequest;
 import com.vdska.lab4backend.dto.request.GetHitsPageRequest;
 import com.vdska.lab4backend.dto.response.AddPointResponse;
+import com.vdska.lab4backend.dto.response.GetHitsAmountResponse;
 import com.vdska.lab4backend.dto.response.GetHitsPageResponse;
 import com.vdska.lab4backend.entity.Hit;
 import com.vdska.lab4backend.repository.hits.HitsRepository;
@@ -87,5 +88,15 @@ public class HitsService {
                 getHitsPageRequest.getOffset());
 
         return new GetHitsPageResponse(200, hits);
+    }
+
+    /**
+     * Метод сервиса для добавления подсчёта попаданий конкретного пользователя из базы данных.
+     *
+     * @param username имя пользователя.
+     * @return количество попаданий.
+     */
+    public GetHitsAmountResponse getHitsAmount(String username) {
+        return new GetHitsAmountResponse(200, hitsRepository.countHitsToUserWithUsername(username));
     }
 }

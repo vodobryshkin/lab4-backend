@@ -69,4 +69,26 @@ public class HitsRepositoryImpl implements HitsRepository {
             em.persist(hit);
         }
     }
+
+    /**
+     * Метод для получения количества всех попадания в репозиторий у конкретного пользователя.
+     *
+     * @param username имя пользователя.
+     */
+    @Override
+    public long countHitsToUserWithUsername(String username) {
+        Optional<User> userOptional = usersRepository.findByUsername(username);
+
+        if (userOptional.isPresent()) {
+            User user = userOptional.get();
+
+            String jpql = "SELECT COUNT(n) FROM Hit n WHERE n.user = :user";
+
+            return em.createQuery(jpql, Long.class)
+                    .setParameter("user", user)
+                    .getSingleResult();
+        }
+
+        return 0;
+    }
 }

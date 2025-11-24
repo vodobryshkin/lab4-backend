@@ -9,7 +9,7 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "username": "vodobryshkin1",
+  "username": "vodobryshkin123",
   "password": "SuperSecret123"
 }
 
@@ -32,7 +32,7 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "username": "vodobryshkin",
+  "username": "vodobryshkin12",
   "password": "SuperSecret123"
 }
 
@@ -85,6 +85,18 @@ Authorization: {{jwtToken}}
 ###
 # @name Получение списка точек
 GET {{host}}{{baseHitsPath}}
+Content-Type: application/json
+Accept: application/json
+Authorization: {{jwtToken}}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
+%}
+###
+
+###
+# @name Получение количества точек
+GET {{host}}{{baseHitsPath}}/amount
 Content-Type: application/json
 Accept: application/json
 Authorization: {{jwtToken}}

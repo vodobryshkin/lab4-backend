@@ -5,6 +5,7 @@ import com.vdska.lab4backend.aop.security.AuthRequired;
 import com.vdska.lab4backend.dto.request.AddPointRequest;
 import com.vdska.lab4backend.dto.request.GetHitsPageRequest;
 import com.vdska.lab4backend.dto.response.AddPointResponse;
+import com.vdska.lab4backend.dto.response.GetHitsAmountResponse;
 import com.vdska.lab4backend.dto.response.GetHitsPageResponse;
 import com.vdska.lab4backend.service.hits.HitsService;
 import jakarta.inject.Inject;
@@ -50,6 +51,17 @@ public class HitsResource {
 
         return Response.status(getHitsPageResponse.getCode())
                 .entity(getHitsPageResponse)
+                .build();
+    }
+
+    @GET
+    @Path("/amount")
+    public Response getHitsAmount() {
+        GetHitsAmountResponse getHitsAmountResponse = hitsService.getHitsAmount(
+                securityContext.getUserPrincipal().getName());
+
+        return Response.status(getHitsAmountResponse.getCode())
+                .entity(getHitsAmountResponse)
                 .build();
     }
 }

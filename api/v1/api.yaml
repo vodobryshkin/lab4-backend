@@ -140,7 +140,23 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Hit'
+        size_all:
+          description: Общее количество точек
+          type: number
       required: [ status, hits ]
+
+    GetHitsAmountResponse:
+      description: Объект, который отправляется при запросе общего количества точек
+      type: object
+      properties:
+        code:
+          description: HTTP-код, который вернулся в результате запроса
+          type: number
+          example: 200
+        amount:
+          description: Количество попаданий
+          type: number
+          example: 0
 
     JwtTokenResponse:
       description: Объект, который отправляется при неудачной проверки прав
@@ -286,3 +302,14 @@ paths:
                 $ref: '#/components/schemas/GetHitsResponse'
         '401':
           description: Авторизация не пройдена, операция недоступна
+
+  /hits/amount:
+    get:
+      summary: Получение общего количества точек
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetHitsAmountResponse'
