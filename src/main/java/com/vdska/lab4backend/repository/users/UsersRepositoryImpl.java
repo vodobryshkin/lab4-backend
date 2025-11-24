@@ -17,7 +17,7 @@ import java.util.Optional;
 @Stateless
 @Named("usersRepository")
 public class UsersRepositoryImpl implements UsersRepository {
-    @PersistenceContext(unitName = "default")
+    @PersistenceContext(unitName = "postgres")
     EntityManager em;
 
     /**

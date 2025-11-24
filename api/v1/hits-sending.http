@@ -4,7 +4,7 @@
 
 ### POST-запрос на авторизацию (корректный)
 # @name Корректный запрос на авторизацию
-POST {{host}}/auth/register
+POST {{host}}/auth/login
 Content-Type: application/json
 Accept: application/json
 

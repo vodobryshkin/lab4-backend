@@ -23,7 +23,7 @@ public class JWTService {
             System.getenv("SECRET_KEY");
     private static final SecretKey SECRET_KEY =
             Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
-    private static final long TOKEN_EXPIRATION = 1000L * 60 * 60;
+    private static final long TOKEN_EXPIRATION = 1000L * 60 * 60 * 96;
 
     private static final JwtTokenResponse TOKEN_HAS_EXPIRED =
             new JwtTokenResponse(401, false, "TOKEN_HAS_EXPIRED");

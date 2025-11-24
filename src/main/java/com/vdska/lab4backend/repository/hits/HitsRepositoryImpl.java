@@ -27,7 +27,7 @@ public class HitsRepositoryImpl implements HitsRepository {
     @Named("usersRepository")
     private UsersRepository usersRepository;
 
-    @PersistenceContext(unitName = "default")
+    @PersistenceContext(unitName = "postgres")
     EntityManager em;
 
     /**
