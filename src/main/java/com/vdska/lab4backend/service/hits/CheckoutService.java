@@ -1,5 +1,6 @@
 package com.vdska.lab4backend.service.hits;
 
+import com.vdska.lab4backend.aop.logging.LoggedClass;
 import com.vdska.lab4backend.dto.request.AddPointRequest;
 import com.vdska.lab4backend.dto.response.AddPointResponse;
 import com.vdska.lab4backend.entity.Hit;
@@ -21,6 +22,7 @@ import java.util.List;
  */
 @Stateless
 @Named(value = "checkoutService")
+@LoggedClass
 public class CheckoutService {
     @Inject
     private AreaContext areaContext;

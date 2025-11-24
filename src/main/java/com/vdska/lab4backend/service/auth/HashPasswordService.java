@@ -13,7 +13,6 @@ import org.mindrot.jbcrypt.BCrypt;
 @Named("hashPasswordService")
 @LoggedClass
 public class HashPasswordService {
-
     /**
      * Метод для хэширования пароля.
      *
