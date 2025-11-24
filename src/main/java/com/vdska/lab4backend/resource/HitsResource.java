@@ -1,6 +1,7 @@
 package com.vdska.lab4backend.resource;
 
 import com.vdska.lab4backend.aop.logging.LoggedClass;
+import com.vdska.lab4backend.aop.security.AuthRequired;
 import com.vdska.lab4backend.dto.request.AddPointRequest;
 import com.vdska.lab4backend.dto.response.AddPointResponse;
 import com.vdska.lab4backend.service.hits.HitsService;
@@ -17,6 +18,7 @@ import jakarta.ws.rs.core.Response;
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
 @LoggedClass
+@AuthRequired
 public class HitsResource {
     @Inject
     @Named("hitsService")

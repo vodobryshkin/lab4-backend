@@ -9,7 +9,7 @@ import static java.lang.annotation.ElementType.TYPE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
- * Аннотация для логгирования всех методов класса перед выполнением и после выполнения.
+ * Аннотация для пометки классов, в которых будут логгироваться все методы класса перед выполнением и после выполнения.
  */
 @InterceptorBinding
 @Target({TYPE})

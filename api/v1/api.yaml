@@ -146,6 +146,24 @@ components:
           example: "Операция выполнена успешно"
       required: [ success, message, hits ]
 
+    JwtTokenResponse:
+      description: Объект, который отправляется при неудачной проверки прав
+      type: object
+      properties:
+        code:
+          description: HTTP-код, который вернулся в результате запроса
+          type: number
+          example: 200
+        status:
+          description: Результат операции
+          type: boolean
+        message:
+          description: Описание результата действия
+          type: string
+          example: "Операция выполнена успешно"
+      required: [code, status, message]
+
+
 paths:
   /auth/login:
     post:

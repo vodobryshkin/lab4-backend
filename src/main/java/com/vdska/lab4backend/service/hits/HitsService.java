@@ -6,7 +6,6 @@ import com.vdska.lab4backend.dto.response.AddPointResponse;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import jakarta.ws.rs.core.Response;
 
 import java.util.Optional;
 

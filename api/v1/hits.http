@@ -1,8 +1,47 @@
 @host = http://localhost:8080/lab4-backend-1.0-SNAPSHOT/api/v1
 @basePath = /hits
 
+### POST-запрос на регистрацию (корректный)
+# @name Корректный запрос на авторизацию
+POST {{host}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "vova12",
+  "password": "SuperSecret123"
+}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной регистрации");
+    const body = response.body;
+    client.assert(body.status === true, "status должен быть true");
+    client.assert(body.message === "OK", "message должен быть 'OK'");
+%}
+
 ###
-# @name Отправка точки на сервер
+
+###
+# @name Отправка точки на сервер с нормальным токеном
+POST {{host}}{{basePath}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2b3ZhMTIiLCJpYXQiOjE3NjM5NzIzOTcsImV4cCI6MTc2Mzk3NTk5N30.7x1gWk4c5emTCvAdPehiUuVJMpw2chCa52w8Fap-qEOCcaiSwoWRjQ2wpEnzH7E-
+
+{
+  "x": "1",
+  "y": "2",
+  "r": 2
+}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
+%}
+
+###
+
+###
+# @name Отправка точки на сервер с пустым токеном
 POST {{host}}{{basePath}}
 Content-Type: application/json
 Accept: application/json
@@ -14,7 +53,45 @@ Accept: application/json
 }
 
 > {%
-    client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
+    client.assert(response.status === 401, "Ожидаем статус 401 при успешной отправке точки");
+%}
+
+###
+
+###
+# @name Отправка точки на сервер с неправильным токеном
+POST {{host}}{{basePath}}
+Content-Type: application/json
+Accept: application/json
+Authorization: зуйня
+
+{
+  "x": "1",
+  "y": "2",
+  "r": 2
+}
+
+> {%
+    client.assert(response.status === 401, "Ожидаем статус 401 при успешной отправке точки");
+%}
+
+###
+
+###
+# @name Отправка точки на сервер с неправильным токеном
+POST {{host}}{{basePath}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer fdfdsfsgfsfssdgsg.sdgds.gds.gsd..dsg.sd.gsg
+
+{
+  "x": "1",
+  "y": "2",
+  "r": 2
+}
+
+> {%
+    client.assert(response.status === 401, "Ожидаем статус 401 при успешной отправке точки");
 %}
 
 ###
