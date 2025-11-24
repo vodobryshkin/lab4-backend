@@ -1,6 +1,5 @@
 package com.vdska.lab4backend.service.auth;
 
-import com.vdska.lab4backend.aop.logging.LoggedClass;
 import com.vdska.lab4backend.dto.security.JwtTokenResponse;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
@@ -21,7 +20,7 @@ import java.util.Map;
 @Named("jwtService")
 public class JWTService {
     private static final String SECRET =
-            "change_this_to_very_long_random_secret_key_32+_chars";
+            System.getenv("SECRET_KEY");
     private static final SecretKey SECRET_KEY =
             Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
     private static final long TOKEN_EXPIRATION = 1000L * 60 * 60;
