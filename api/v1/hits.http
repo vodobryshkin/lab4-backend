@@ -3,7 +3,7 @@
 
 ### POST-запрос на регистрацию (корректный)
 # @name Корректный запрос на авторизацию
-POST {{host}}/auth/login
+POST {{host}}/auth/register
 Content-Type: application/json
 Accept: application/json
 
@@ -78,11 +78,11 @@ Authorization: зуйня
 ###
 
 ###
-# @name Отправка точки на сервер с неправильным токеном
+# @name Отправка точки на сервер с правильным токеном
 POST {{host}}{{basePath}}
 Content-Type: application/json
 Accept: application/json
-Authorization: Bearer fdfdsfsgfsfssdgsg.sdgds.gds.gsd..dsg.sd.gsg
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2b3ZhMTIiLCJpYXQiOjE3NjM5Nzc1OTQsImV4cCI6MTc2Mzk4MTE5NH0.q2RsQ_HEyg7kSH1cd1tTNBEvlVCYYmjmaFoNhviB0H5t33zLTmpKkT1AflYo2f0s
 
 {
   "x": "1",
@@ -91,7 +91,7 @@ Authorization: Bearer fdfdsfsgfsfssdgsg.sdgds.gds.gsd..dsg.sd.gsg
 }
 
 > {%
-    client.assert(response.status === 401, "Ожидаем статус 401 при успешной отправке точки");
+    client.assert(response.status === 200, "Ожидаем статус 401 при успешной отправке точки");
 %}
 
 ###

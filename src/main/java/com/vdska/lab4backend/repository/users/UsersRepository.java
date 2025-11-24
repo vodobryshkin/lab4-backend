@@ -5,6 +5,9 @@ import com.vdska.lab4backend.entity.User;
 
 import java.util.Optional;
 
+/**
+ * Репозиторий для работы с пользователями.
+ */
 public interface UsersRepository {
     /**
      * Метод для поиска пользователя по имени.
@@ -16,6 +19,7 @@ public interface UsersRepository {
 
     /**
      * Метод для добавления пользователя в репозиторий.
+     *
      * @param user пользователь, которого необходимо добавить.
      */
     void addUser(User user);

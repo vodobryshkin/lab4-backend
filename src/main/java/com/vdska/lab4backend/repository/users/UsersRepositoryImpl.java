@@ -9,6 +9,9 @@ import jakarta.persistence.PersistenceContext;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Реализация репозитория для работы с пользователями.
+ */
 @Stateless
 @Named("usersRepository")
 public class UsersRepositoryImpl implements UsersRepository {

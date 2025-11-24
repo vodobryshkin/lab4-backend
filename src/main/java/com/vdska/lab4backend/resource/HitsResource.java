@@ -8,8 +8,10 @@ import com.vdska.lab4backend.service.hits.HitsService;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.SecurityContext;
 
 /**
  * Веб-ресурс для реализации функциональности, связанной с работой с попаданиями пользователй точек на координатную плоскость.
@@ -24,9 +26,14 @@ public class HitsResource {
     @Named("hitsService")
     private HitsService hitsService;
 
+    @Context
+    SecurityContext securityContext;
+
     @POST
     public Response addHit(AddPointRequest addPointRequest) {
-        AddPointResponse addPointResponse = hitsService.addPoint(addPointRequest);
+        AddPointResponse addPointResponse = hitsService.addPoint(
+                securityContext.getUserPrincipal().getName(),
+                addPointRequest);
 
         return Response.status(addPointResponse.getCode())
                 .entity(addPointResponse)

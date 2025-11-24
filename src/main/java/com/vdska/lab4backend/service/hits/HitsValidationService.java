@@ -49,6 +49,6 @@ public class HitsValidationService {
             return Optional.empty();
         }
 
-        return Optional.of(new AddPointResponse(422, null, "VALIDATION_ERROR", errors));
+        return Optional.of(new AddPointResponse(422, "VALIDATION_ERROR", null, errors));
     }
 }

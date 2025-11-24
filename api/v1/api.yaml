@@ -89,9 +89,9 @@ components:
           description: HTTP-код, который вернулся в результате запроса
           type: number
           example: 200
-        hit_status:
-          description: Описание результата попадания
-          type: boolean
+        hit:
+          description: Информация о совершённом попадании
+          type: object
         message:
           description: Описание результата действия
           type: string
