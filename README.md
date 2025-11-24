@@ -1,5 +1,7 @@
 # Лабораторная #4 по веб-программированию (backend)
 ## ТЗ
+![](task/areas.png)
+
 Общая предметная область такая же, как и в ЛР 1-3 (https://github.com/vodobryshkin/web3).
 
 ### Общие требования к выполнению серверной части
@@ -17,4 +19,6 @@
 
 ## Тесты к API
 - v1:
-  - [/auth](api/v1/auth.http)
+  - [Авторизация](api/v1/auth.http)
+  - [Валидация данных на /hits](api/v1/hits.http)
+  - [Usecase](api/v1/usecase.http)
