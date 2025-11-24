@@ -4,7 +4,7 @@
       "type": "rectangle",
       "x": 0,
       "y": 0,
-      "format": "upper-left",
+      "format": "lower-right",
       "widthK": 0.5,
       "heightK": 1
     },
@@ -13,8 +13,8 @@
       "xA": 0,
       "yA": 0,
       "xBK": 0,
-      "yBK": 1,
-      "xCK": -1,
+      "yBK": -0.5,
+      "xCK": -0.5,
       "yCK": 0
     },
     {
