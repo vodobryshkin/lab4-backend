@@ -2,7 +2,10 @@ package com.vdska.lab4backend.service.hits;
 
 import com.vdska.lab4backend.aop.logging.LoggedClass;
 import com.vdska.lab4backend.dto.request.AddPointRequest;
+import com.vdska.lab4backend.dto.request.GetHitsPageRequest;
 import com.vdska.lab4backend.dto.response.AddPointResponse;
+import com.vdska.lab4backend.dto.response.GetHitsPageResponse;
+import com.vdska.lab4backend.entity.Hit;
 import com.vdska.lab4backend.repository.hits.HitsRepository;
 import jakarta.annotation.PostConstruct;
 import jakarta.ejb.Stateless;
@@ -13,6 +16,7 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -49,6 +53,9 @@ public class HitsService {
     }
 
     /**
+     * Метод сервиса для добавления точки в базу данных.
+     *
+     * @param username имя пользователя.
      * @param addPointRequest DTO с данными для добавления точки.
      * @return результат добавления.
      */
@@ -64,5 +71,21 @@ public class HitsService {
         hitsRepository.addHitToUserWithUsername(username, addPointResponse.getHit());
 
         return addPointResponse;
+    }
+
+    /**
+     * Метод сервиса для добавления страницы попаданий из базы данных.
+     *
+     * @param username имя пользователя.
+     * @param getHitsPageRequest DTO с данными для получения страницы попаданий.
+     * @return результат добавления.
+     */
+    public GetHitsPageResponse getPageOfHits(String username, GetHitsPageRequest getHitsPageRequest) {
+        List<Hit> hits = hitsRepository.findPageOfHitsByUsername(
+                username,
+                getHitsPageRequest.getLimit(),
+                getHitsPageRequest.getOffset());
+
+        return new GetHitsPageResponse(200, hits);
     }
 }

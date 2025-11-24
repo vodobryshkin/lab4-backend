@@ -140,11 +140,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Hit'
-        message:
-          description: Описание результата действия
-          type: string
-          example: "Операция выполнена успешно"
-      required: [ success, message, hits ]
+      required: [ status, hits ]
 
     JwtTokenResponse:
       description: Объект, который отправляется при неудачной проверки прав

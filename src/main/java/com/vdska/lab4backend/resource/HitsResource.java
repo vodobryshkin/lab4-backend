@@ -3,7 +3,9 @@ package com.vdska.lab4backend.resource;
 import com.vdska.lab4backend.aop.logging.LoggedClass;
 import com.vdska.lab4backend.aop.security.AuthRequired;
 import com.vdska.lab4backend.dto.request.AddPointRequest;
+import com.vdska.lab4backend.dto.request.GetHitsPageRequest;
 import com.vdska.lab4backend.dto.response.AddPointResponse;
+import com.vdska.lab4backend.dto.response.GetHitsPageResponse;
 import com.vdska.lab4backend.service.hits.HitsService;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -37,6 +39,17 @@ public class HitsResource {
 
         return Response.status(addPointResponse.getCode())
                 .entity(addPointResponse)
+                .build();
+    }
+
+    @GET
+    public Response getHits(@BeanParam GetHitsPageRequest getHitsPageRequest) {
+        GetHitsPageResponse getHitsPageResponse = hitsService.getPageOfHits(
+                securityContext.getUserPrincipal().getName(),
+                getHitsPageRequest);
+
+        return Response.status(getHitsPageResponse.getCode())
+                .entity(getHitsPageResponse)
                 .build();
     }
 }

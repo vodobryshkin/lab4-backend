@@ -1,6 +1,7 @@
 package com.vdska.lab4backend.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
@@ -27,6 +28,7 @@ public class Hit {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id")
+    @JsonIgnore
     private UUID id;
 
     @Column(name = "x")
@@ -51,6 +53,7 @@ public class Hit {
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
+    @JsonIgnore
     private User user;
 
     public Hit(String x, String y, String r, boolean status) {

@@ -11,6 +11,8 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -27,6 +29,33 @@ public class HitsRepositoryImpl implements HitsRepository {
 
     @PersistenceContext(unitName = "default")
     EntityManager em;
+
+    /**
+     * Метод для получения страницы попаданий по имени.
+     *
+     * @param username имя пользователя.
+     * @param limit максимальное количество записей, которое нужно вытащить.
+     * @param offset отступ от начала записей.
+     * @return Optional-объект, пустой, если такого объекта нет, с объектом в противном случае.
+     */
+    @Override
+    public List<Hit> findPageOfHitsByUsername(String username, long limit, int offset) {
+        Optional<User> userOptional = usersRepository.findByUsername(username);
+
+        if (userOptional.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        User user = userOptional.get();
+
+        String jpql = "SELECT n FROM Hit n WHERE n.user = :user ORDER BY n.dateTime DESC";
+
+        return em.createQuery(jpql, Hit.class)
+                .setParameter("user", user)
+                .setFirstResult(offset)
+                .setMaxResults((int) limit)
+                .getResultList();
+    }
 
     @Override
     public void addHitToUserWithUsername(String username, Hit hit) {
