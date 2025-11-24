@@ -11,7 +11,6 @@ import org.mindrot.jbcrypt.BCrypt;
  */
 @Stateless
 @Named("hashPasswordService")
-@LoggedClass
 public class HashPasswordService {
     /**
      * Метод для хэширования пароля.

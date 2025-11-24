@@ -1,5 +1,6 @@
 package com.vdska.lab4backend.repository.users;
 
+import com.vdska.lab4backend.aop.logging.LoggedClass;
 import com.vdska.lab4backend.entity.User;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Named;
@@ -12,6 +13,7 @@ import java.util.Optional;
 /**
  * Реализация репозитория для работы с пользователями.
  */
+@LoggedClass
 @Stateless
 @Named("usersRepository")
 public class UsersRepositoryImpl implements UsersRepository {

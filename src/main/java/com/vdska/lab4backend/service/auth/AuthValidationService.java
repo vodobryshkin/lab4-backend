@@ -20,7 +20,6 @@ import java.util.Set;
  */
 @Stateless
 @Named("authValidationService")
-@LoggedClass
 public class AuthValidationService {
     @Inject
     private Validator validator;
