@@ -1,0 +1,279 @@
+@host = http://localhost:8080/lab4-backend-1.0-SNAPSHOT/api/v1
+@baseAuthPath = /auth
+@baseHitsPath = /hits
+
+### POST-запрос на авторизацию (корректный)
+# @name Корректный запрос на авторизацию
+POST {{host}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "vodo12345",
+  "password": "SuperSecret123"
+}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной регистрации");
+    const body = response.body;
+    const authHeader = response.headers.valueOf("Authorization");
+
+    let token = authHeader;
+    client.global.set("jwtToken", authHeader);
+    client.assert(body.status === true, "status должен быть true");
+    client.assert(body.message === "OK", "message должен быть 'OK'");
+%}
+###
+
+###
+# @name Успешная отправка точки в круглую область с полной проверкой координат
+POST {{host}}{{baseHitsPath}}
+Content-Type: application/json
+Accept: application/json
+Authorization: {{jwtToken}}
+
+{
+  "x": "1",
+  "y": "1",
+  "r": "4",
+  "full": true
+}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
+    client.assert(response.body.hit.status == true, "Точка должна была попасть");%}
+###
+
+###
+# @name Неудачная отправка точки в круглую область с полной проверкой координат
+POST {{host}}{{baseHitsPath}}
+Content-Type: application/json
+Accept: application/json
+Authorization: {{jwtToken}}
+
+{
+  "x": "1",
+  "y": "3",
+  "r": "4",
+  "full": true
+}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
+    client.assert(response.body.hit.status == false, "Точка не должна была попасть");
+%}
+###
+
+###
+# @name Успешная отправка точки в круглую область с неполной проверкой координат
+POST {{host}}{{baseHitsPath}}
+Content-Type: application/json
+Accept: application/json
+Authorization: {{jwtToken}}
+
+{
+  "x": "1",
+  "y": "1",
+  "r": "4",
+  "full": false
+}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
+    client.assert(response.body.hit.status == true, "Точка должна была попасть");%}
+###
+
+###
+# @name Неудачная отправка точки в круглую область с неполной проверкой координат
+POST {{host}}{{baseHitsPath}}
+Content-Type: application/json
+Accept: application/json
+Authorization: {{jwtToken}}
+
+{
+  "x": "4",
+  "y": "4",
+  "r": "4",
+  "full": false
+}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
+    client.assert(response.body.hit.status == false, "Точка не должна была попасть");
+%}
+###
+
+###
+# @name Успешная отправка точки в прямоугольную область с полной проверкой координат
+POST {{host}}{{baseHitsPath}}
+Content-Type: application/json
+Accept: application/json
+Authorization: {{jwtToken}}
+
+{
+  "x": "-1.9",
+  "y": "2.985",
+  "r": "4",
+  "full": true
+}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
+    client.assert(response.body.hit.status == true, "Точка должна была попасть");%}
+###
+
+###
+# @name Неудачная отправка точки в прямоугольную область с полной проверкой координат
+POST {{host}}{{baseHitsPath}}
+Content-Type: application/json
+Accept: application/json
+Authorization: {{jwtToken}}
+
+{
+  "x": "1",
+  "y": "-3",
+  "r": "4",
+  "full": true
+}
+
+> {%
+    client.assert(response.status === 422, "Ожидаем статус 422 при неудачной отправке точки");
+%}
+###
+
+###
+# @name Успешная отправка точки в прямоугольную область с неполной проверкой координат
+POST {{host}}{{baseHitsPath}}
+Content-Type: application/json
+Accept: application/json
+Authorization: {{jwtToken}}
+
+{
+  "x": "-1",
+  "y": "1",
+  "r": "4.99",
+  "full": false
+}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
+    client.assert(response.body.hit.status == true, "Точка должна была попасть");%}
+###
+
+###
+# @name Неудачная отправка точки в прямоугольную область с неполной проверкой координат
+POST {{host}}{{baseHitsPath}}
+Content-Type: application/json
+Accept: application/json
+Authorization: {{jwtToken}}
+
+{
+  "x": "114",
+  "y": "-45",
+  "r": "4",
+  "full": false
+}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
+    client.assert(response.body.hit.status == false, "Точка не должна была попасть");
+%}
+###
+
+###
+# @name Успешная отправка точки в треугольную область с полной проверкой координат
+POST {{host}}{{baseHitsPath}}
+Content-Type: application/json
+Accept: application/json
+Authorization: {{jwtToken}}
+
+{
+  "x": "-0.5",
+  "y": "-0.3",
+  "r": "4",
+  "full": true
+}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
+    client.assert(response.body.hit.status == true, "Точка должна была попасть");%}
+###
+
+###
+# @name Неудачная отправка точки в треугольную область с полной проверкой координат
+POST {{host}}{{baseHitsPath}}
+Content-Type: application/json
+Accept: application/json
+Authorization: {{jwtToken}}
+
+{
+  "x": "-2",
+  "y": "-2",
+  "r": "4",
+  "full": true
+}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
+    client.assert(response.body.hit.status == false, "Точка не должна была попасть");
+%}
+###
+
+###
+# @name Успешная отправка точки в треугольную область с неполной проверкой координат
+POST {{host}}{{baseHitsPath}}
+Content-Type: application/json
+Accept: application/json
+Authorization: {{jwtToken}}
+
+{
+  "x": "-1",
+  "y": "-1",
+  "r": "4.99",
+  "full": false
+}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
+    client.assert(response.body.hit.status == true, "Точка должна была попасть");%}
+###
+
+###
+# @name Неудачная отправка точки в треугольную область с неполной проверкой координат
+POST {{host}}{{baseHitsPath}}
+Content-Type: application/json
+Accept: application/json
+Authorization: {{jwtToken}}
+
+{
+  "x": "228.228",
+  "y": "-228.228",
+  "r": "4",
+  "full": false
+}
+
+> {%
+    client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
+    client.assert(response.body.hit.status == false, "Точка не должна была попасть");
+%}
+###
+
+###
+# @name Неудачная неполная проверка координат
+POST {{host}}{{baseHitsPath}}
+Content-Type: application/json
+Accept: application/json
+Authorization: {{jwtToken}}
+
+{
+  "x": "228.228",
+  "y": "-228.228",
+  "r": "-122",
+  "full": false
+}
+
+> {%
+    client.assert(response.status === 422, "Ожидаем статус 422 при неправильной валидации");
+%}
+###
+

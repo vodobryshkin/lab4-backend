@@ -21,4 +21,5 @@
 - v1:
   - [Авторизация](api/v1/auth.http)
   - [Валидация данных на /hits](api/v1/hits.http)
-  - [Usecase](api/v1/usecase.http)
+  - [Пример действий на сайте](api/v1/usecase.http)
+  - [Отправка точек в области по ТЗ](api/v1/hits-sending.http)
