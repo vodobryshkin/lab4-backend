@@ -40,4 +40,6 @@ public class AddPointRequest {
     @DecimalMin(value = "-3", inclusive = false, message = "R_SHOULD_BE_GREATER_THAN_-3")
     @DecimalMax(value = "5", inclusive = false, message = "R_SHOULD_BE_LOWER_THAN_5")
     private String r;
+
+    private boolean full;
 }

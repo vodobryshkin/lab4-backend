@@ -9,7 +9,7 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "username": "vodobryshkin123",
+  "username": "vodobryshkin12345",
   "password": "SuperSecret123"
 }
 
@@ -32,7 +32,7 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "username": "vodobryshkin12",
+  "username": "vodobryshkin1234",
   "password": "SuperSecret123"
 }
 
@@ -56,7 +56,8 @@ Authorization: {{jwtToken}}
 {
   "x": "1",
   "y": "2",
-  "r": "3"
+  "r": "3",
+  "full": true
 }
 
 > {%
@@ -74,7 +75,8 @@ Authorization: {{jwtToken}}
 {
   "x": "3",
   "y": "3",
-  "r": "3"
+  "r": "3",
+  "full": true
 }
 
 > {%

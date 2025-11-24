@@ -31,7 +31,8 @@ Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2b3ZhMTIiLCJpYXQiOjE3NjM5N
 {
   "x": "1",
   "y": "2",
-  "r": 2
+  "r": 2,
+  "full": true
 }
 
 > {%
@@ -49,7 +50,8 @@ Accept: application/json
 {
   "x": "1",
   "y": "2",
-  "r": 2
+  "r": 2,
+  "full": true
 }
 
 > {%
@@ -68,7 +70,8 @@ Authorization: зуйня
 {
   "x": "1",
   "y": "2",
-  "r": 2
+  "r": 2,
+  "full": true
 }
 
 > {%
@@ -87,7 +90,8 @@ Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2b3ZhMTIiLCJpYXQiOjE3NjM5N
 {
   "x": "1",
   "y": "2",
-  "r": 2
+  "r": 2,
+  "full": true
 }
 
 > {%

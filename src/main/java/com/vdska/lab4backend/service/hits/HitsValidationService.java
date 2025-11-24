@@ -40,9 +40,12 @@ public class HitsValidationService {
                     .getAnnotation()
                     .annotationType()
                     .getSimpleName();
+
             String message = v.getMessage();
 
-            errors.add(new ValidationError(field, code, message));
+            if (addPointRequest.isFull() || field.equals("r")) {
+                errors.add(new ValidationError(field, code, message));
+            }
         }
 
         if (errors.isEmpty()) {
