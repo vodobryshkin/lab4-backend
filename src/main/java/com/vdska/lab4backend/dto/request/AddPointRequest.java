@@ -37,7 +37,7 @@ public class AddPointRequest {
             regexp = "^-?\\d+(\\.\\d+)?$",
             message = "R_CAN_ONLY_CONTAIN_NUMBERS_POINT_AND_MINUS_IN_THE_BEGINNING"
     )
-    @DecimalMin(value = "-3", inclusive = false, message = "R_SHOULD_BE_GREATER_THAN_-3")
+    @DecimalMin(value = "1", inclusive = false, message = "R_SHOULD_BE_GREATER_THAN_-3")
     @DecimalMax(value = "5", inclusive = false, message = "R_SHOULD_BE_LOWER_THAN_5")
     private String r;
 
