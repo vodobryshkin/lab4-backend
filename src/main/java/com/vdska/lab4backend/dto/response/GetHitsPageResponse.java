@@ -1,5 +1,6 @@
 package com.vdska.lab4backend.dto.response;
 
+import com.vdska.lab4backend.dto.entity.HitDTO;
 import com.vdska.lab4backend.entity.Hit;
 import lombok.Value;
 
@@ -13,5 +14,5 @@ import java.util.List;
 public class GetHitsPageResponse {
     int code;
 
-    List<Hit> hits;
+    List<HitDTO> hits;
 }

@@ -2,9 +2,9 @@
 @baseAuthPath = /auth
 @baseHitsPath = /hits
 
-### POST-запрос на авторизацию (корректный)
+### POST-запрос на регистрацию (корректный)
 # @name Корректный запрос на авторизацию
-POST {{host}}/auth/login
+POST {{host}}/auth/register
 Content-Type: application/json
 Accept: application/json
 
@@ -16,10 +16,14 @@ Accept: application/json
 > {%
     client.assert(response.status === 200, "Ожидаем статус 200 при успешной регистрации");
     const body = response.body;
-    const authHeader = response.headers.valueOf("Authorization");
 
-    let token = authHeader;
-    client.global.set("jwtToken", authHeader);
+    const setCookie = response.headers.valueOf("Set-Cookie");
+    client.assert(!!setCookie, "Должен быть Set-Cookie с токеном");
+
+    const m = /(?:^|;\s*)access_token=([^;]+)/.exec(setCookie);
+    client.assert(!!m, "В Set-Cookie должна быть cookie access_token");
+    client.global.set("accessToken", m[1]);
+
     client.assert(body.status === true, "status должен быть true");
     client.assert(body.message === "OK", "message должен быть 'OK'");
 %}
@@ -30,7 +34,7 @@ Accept: application/json
 POST {{host}}{{baseHitsPath}}
 Content-Type: application/json
 Accept: application/json
-Authorization: {{jwtToken}}
+Cookie: access_token={{accessToken}}
 
 {
   "x": "1",
@@ -41,7 +45,8 @@ Authorization: {{jwtToken}}
 
 > {%
     client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
-    client.assert(response.body.hit.status == true, "Точка должна была попасть");%}
+    client.assert(response.body.hit.status == true, "Точка должна была попасть");
+%}
 ###
 
 ###
@@ -49,7 +54,7 @@ Authorization: {{jwtToken}}
 POST {{host}}{{baseHitsPath}}
 Content-Type: application/json
 Accept: application/json
-Authorization: {{jwtToken}}
+Cookie: access_token={{accessToken}}
 
 {
   "x": "1",
@@ -69,7 +74,7 @@ Authorization: {{jwtToken}}
 POST {{host}}{{baseHitsPath}}
 Content-Type: application/json
 Accept: application/json
-Authorization: {{jwtToken}}
+Cookie: access_token={{accessToken}}
 
 {
   "x": "1",
@@ -80,7 +85,8 @@ Authorization: {{jwtToken}}
 
 > {%
     client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
-    client.assert(response.body.hit.status == true, "Точка должна была попасть");%}
+    client.assert(response.body.hit.status == true, "Точка должна была попасть");
+%}
 ###
 
 ###
@@ -88,7 +94,7 @@ Authorization: {{jwtToken}}
 POST {{host}}{{baseHitsPath}}
 Content-Type: application/json
 Accept: application/json
-Authorization: {{jwtToken}}
+Cookie: access_token={{accessToken}}
 
 {
   "x": "4",
@@ -108,7 +114,7 @@ Authorization: {{jwtToken}}
 POST {{host}}{{baseHitsPath}}
 Content-Type: application/json
 Accept: application/json
-Authorization: {{jwtToken}}
+Cookie: access_token={{accessToken}}
 
 {
   "x": "-1.9",
@@ -119,7 +125,8 @@ Authorization: {{jwtToken}}
 
 > {%
     client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
-    client.assert(response.body.hit.status == true, "Точка должна была попасть");%}
+    client.assert(response.body.hit.status == true, "Точка должна была попасть");
+%}
 ###
 
 ###
@@ -127,7 +134,7 @@ Authorization: {{jwtToken}}
 POST {{host}}{{baseHitsPath}}
 Content-Type: application/json
 Accept: application/json
-Authorization: {{jwtToken}}
+Cookie: access_token={{accessToken}}
 
 {
   "x": "1",
@@ -146,7 +153,7 @@ Authorization: {{jwtToken}}
 POST {{host}}{{baseHitsPath}}
 Content-Type: application/json
 Accept: application/json
-Authorization: {{jwtToken}}
+Cookie: access_token={{accessToken}}
 
 {
   "x": "-1",
@@ -157,7 +164,8 @@ Authorization: {{jwtToken}}
 
 > {%
     client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
-    client.assert(response.body.hit.status == true, "Точка должна была попасть");%}
+    client.assert(response.body.hit.status == true, "Точка должна была попасть");
+%}
 ###
 
 ###
@@ -165,7 +173,7 @@ Authorization: {{jwtToken}}
 POST {{host}}{{baseHitsPath}}
 Content-Type: application/json
 Accept: application/json
-Authorization: {{jwtToken}}
+Cookie: access_token={{accessToken}}
 
 {
   "x": "114",
@@ -185,7 +193,7 @@ Authorization: {{jwtToken}}
 POST {{host}}{{baseHitsPath}}
 Content-Type: application/json
 Accept: application/json
-Authorization: {{jwtToken}}
+Cookie: access_token={{accessToken}}
 
 {
   "x": "-0.5",
@@ -196,7 +204,8 @@ Authorization: {{jwtToken}}
 
 > {%
     client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
-    client.assert(response.body.hit.status == true, "Точка должна была попасть");%}
+    client.assert(response.body.hit.status == true, "Точка должна была попасть");
+%}
 ###
 
 ###
@@ -204,7 +213,7 @@ Authorization: {{jwtToken}}
 POST {{host}}{{baseHitsPath}}
 Content-Type: application/json
 Accept: application/json
-Authorization: {{jwtToken}}
+Cookie: access_token={{accessToken}}
 
 {
   "x": "-2",
@@ -224,7 +233,7 @@ Authorization: {{jwtToken}}
 POST {{host}}{{baseHitsPath}}
 Content-Type: application/json
 Accept: application/json
-Authorization: {{jwtToken}}
+Cookie: access_token={{accessToken}}
 
 {
   "x": "-1",
@@ -235,7 +244,8 @@ Authorization: {{jwtToken}}
 
 > {%
     client.assert(response.status === 200, "Ожидаем статус 200 при успешной отправке точки");
-    client.assert(response.body.hit.status == true, "Точка должна была попасть");%}
+    client.assert(response.body.hit.status == true, "Точка должна была попасть");
+%}
 ###
 
 ###
@@ -243,7 +253,7 @@ Authorization: {{jwtToken}}
 POST {{host}}{{baseHitsPath}}
 Content-Type: application/json
 Accept: application/json
-Authorization: {{jwtToken}}
+Cookie: access_token={{accessToken}}
 
 {
   "x": "228.228",
@@ -263,7 +273,7 @@ Authorization: {{jwtToken}}
 POST {{host}}{{baseHitsPath}}
 Content-Type: application/json
 Accept: application/json
-Authorization: {{jwtToken}}
+Cookie: access_token={{accessToken}}
 
 {
   "x": "228.228",
@@ -276,4 +286,3 @@ Authorization: {{jwtToken}}
     client.assert(response.status === 422, "Ожидаем статус 422 при неправильной валидации");
 %}
 ###
-

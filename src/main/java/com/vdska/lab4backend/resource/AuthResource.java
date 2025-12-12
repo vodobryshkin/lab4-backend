@@ -12,6 +12,7 @@ import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.NewCookie;
 import jakarta.ws.rs.core.Response;
 
 /**
@@ -61,9 +62,22 @@ public class AuthResource {
     // Метод, чтобы сформировать ресурс без DRY
     private Response formResponse(String username, AuthResponse authResponse) {
         if (authResponse.getCode() == 200) {
+            String token = jwtService.generateToken(username);
+
+            NewCookie cookie = new NewCookie(
+                    "access_token",
+                    token,
+                    "/",
+                    null,
+                    "JWT",
+                    1000 * 60 * 60 * 96,
+                    false,
+                    true
+            );
+
             return Response.ok()
                     .entity(authResponse)
-                    .header("Authorization", "Bearer " + jwtService.generateToken(username))
+                    .cookie(cookie)
                     .build();
         }
         return Response.status(authResponse.getCode())

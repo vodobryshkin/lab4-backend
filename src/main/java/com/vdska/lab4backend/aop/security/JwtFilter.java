@@ -9,7 +9,7 @@ import jakarta.inject.Named;
 import jakarta.ws.rs.Priorities;
 import jakarta.ws.rs.container.ContainerRequestContext;
 import jakarta.ws.rs.container.ContainerRequestFilter;
-import jakarta.ws.rs.core.HttpHeaders;
+import jakarta.ws.rs.core.Cookie;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.SecurityContext;
 import jakarta.ws.rs.ext.Provider;
@@ -22,20 +22,21 @@ import jakarta.ws.rs.ext.Provider;
 @AuthRequired
 @LoggedClass
 public class JwtFilter implements ContainerRequestFilter {
+
+    private static final String TOKEN_COOKIE = "access_token";
+
     @Inject
     @Named("jwtService")
     private JWTService jwtService;
 
-    /**
-     * Метод для реализации фильтрации неавторизованных пользователей.
-     *
-     * @param requestContext контекст запроса.
-     */
     @Override
     public void filter(ContainerRequestContext requestContext) {
-        String authHeader = requestContext.getHeaderString(HttpHeaders.AUTHORIZATION);
+        Cookie cookie = requestContext.getCookies().get(TOKEN_COOKIE);
+        String token = cookie != null ? cookie.getValue() : null;
 
-        JwtTokenResponse jwtTokenResponse = jwtService.checkTokenValidity(authHeader);
+        String auth = (token == null || token.isBlank()) ? null : "Bearer " + token;
+
+        JwtTokenResponse jwtTokenResponse = jwtService.checkTokenValidity(auth);
 
         if (jwtTokenResponse.isStatus()) {
             SecurityContext securityContext = SecurityContextImpl.builder()
@@ -44,7 +45,6 @@ public class JwtFilter implements ContainerRequestFilter {
                     .build();
 
             requestContext.setSecurityContext(securityContext);
-
             return;
         }
 
